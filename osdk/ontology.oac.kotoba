@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3353
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.socialbenefitsdocumentationlogistics.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3353")
+  (:iri-base "https://itonami.cloud/ns/social-benefits-documentation-logistics#")
+
+  (class :social-benefits-documentation-logistics/BenefitsApplicationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:social-benefits-documentation-logistics/DomainGovernedArtifact])
+    (:primary-key :social-benefits-documentation-logistics/entityId)
+    (:required [:social-benefits-documentation-logistics/entityId :social-benefits-documentation-logistics/applicantReference :social-benefits-documentation-logistics/intakeTimestamp :social-benefits-documentation-logistics/documentCount :social-benefits-documentation-logistics/logisticsStatus :social-benefits-documentation-logistics/isFlaggedForFollowUp])
+    (:invariant "No objectType, linkType, or ActionType in this ontology may encode approval, denial, or termination of a social benefit. Benefit decisions a")
+    (:meaning "Structural invariant ensuring no benefit-decision operation exists anywhere in the ontology"))
+
+  (class :social-benefits-documentation-logistics/CaseworkerAppointment
+    (:extends [:kotoba/Resource])
+    (:implements [:social-benefits-documentation-logistics/DomainGovernedArtifact])
+    (:primary-key :social-benefits-documentation-logistics/entityId)
+    (:required [:social-benefits-documentation-logistics/entityId :social-benefits-documentation-logistics/scheduledTime :social-benefits-documentation-logistics/caseworkerId :social-benefits-documentation-logistics/appointmentType :social-benefits-documentation-logistics/isConfirmed :social-benefits-documentation-logistics/durationMinutes])
+    (:invariant "Every ActionType invocation must be checked against an active GovernorPolicyGate. If the gate is inactive or the action would violate the ga")
+    (:meaning "Runtime enforcement layer that validates all actions against governor policy gates before execution"))
+
+  (class :social-benefits-documentation-logistics/OfficeSupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:social-benefits-documentation-logistics/DomainGovernedArtifact])
+    (:primary-key :social-benefits-documentation-logistics/entityId)
+    (:required [:social-benefits-documentation-logistics/entityId :social-benefits-documentation-logistics/orderDate :social-benefits-documentation-logistics/itemDescription :social-benefits-documentation-logistics/quantity :social-benefits-documentation-logistics/estimatedCost :social-benefits-documentation-logistics/isFulfilled])
+    (:invariant "AuditLedgerEntry records are append-only. Once written, entries cannot be modified or deleted. The isImmutable property is set to true upon")
+    (:meaning "Append-only audit ledger guaranteeing that all logistics-coordination actions are permanently recorded"))
+
+  (class :social-benefits-documentation-logistics/GovernorPolicyGate
+    (:extends [:kotoba/Resource])
+    (:implements [:social-benefits-documentation-logistics/DomainGovernedArtifact])
+    (:primary-key :social-benefits-documentation-logistics/entityId)
+    (:required [:social-benefits-documentation-logistics/entityId :social-benefits-documentation-logistics/gateName :social-benefits-documentation-logistics/isActive :social-benefits-documentation-logistics/activatedAt :social-benefits-documentation-logistics/violationCount :social-benefits-documentation-logistics/enforcementLevel])
+    (:invariant "All objectTypes and ActionTypes operate strictly within the documentation and logistics-coordination domain. Any operation that would cross")
+    (:meaning "Domain boundary separating documentation/logistics operations from benefit-decision operations"))
+
+  (class :social-benefits-documentation-logistics/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:social-benefits-documentation-logistics/DomainGovernedArtifact])
+    (:primary-key :social-benefits-documentation-logistics/entityId)
+    (:required [:social-benefits-documentation-logistics/entityId :social-benefits-documentation-logistics/actionTimestamp :social-benefits-documentation-logistics/actorIdentity :social-benefits-documentation-logistics/actionDescription :social-benefits-documentation-logistics/governorGateRef :social-benefits-documentation-logistics/isImmutable])
+    (:invariant "A DocumentIntakeBatch cannot be marked isBatchComplete=true unless documentCount equals the sum of successfully routed documents plus routin")
+    (:meaning "Ensures document intake batches are processed completely and accurately without data loss"))
+
+  (class :social-benefits-documentation-logistics/DocumentIntakeBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:social-benefits-documentation-logistics/DomainGovernedArtifact])
+    (:primary-key :social-benefits-documentation-logistics/entityId)
+    (:required [:social-benefits-documentation-logistics/entityId :social-benefits-documentation-logistics/batchTimestamp :social-benefits-documentation-logistics/documentCount :social-benefits-documentation-logistics/processingStatus :social-benefits-documentation-logistics/routingErrors :social-benefits-documentation-logistics/isBatchComplete])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A batch of incoming application documents processed through the intake pipeline for routing and logistics coordination."))
+
+  (relation :social-benefits-documentation-logistics/applicationHasAppointment
+    (:from :social-benefits-documentation-logistics/BenefitsApplicationRecord)
+    (:to :social-benefits-documentation-logistics/CaseworkerAppointment)
+    (:foreign-key :social-benefits-documentation-logistics/entityId))
+
+  (relation :social-benefits-documentation-logistics/intakeBatchContainsApplication
+    (:from :social-benefits-documentation-logistics/DocumentIntakeBatch)
+    (:to :social-benefits-documentation-logistics/BenefitsApplicationRecord)
+    (:foreign-key :social-benefits-documentation-logistics/entityId))
+
+  (relation :social-benefits-documentation-logistics/auditEntryReferencesGate
+    (:from :social-benefits-documentation-logistics/AuditLedgerEntry)
+    (:to :social-benefits-documentation-logistics/GovernorPolicyGate)
+    (:foreign-key :social-benefits-documentation-logistics/entityId))
+
+  (relation :social-benefits-documentation-logistics/appointmentRequiresSupply
+    (:from :social-benefits-documentation-logistics/CaseworkerAppointment)
+    (:to :social-benefits-documentation-logistics/OfficeSupplyOrder)
+    (:foreign-key :social-benefits-documentation-logistics/entityId))
+
+  (relation :social-benefits-documentation-logistics/governorGateMonitorsBatch
+    (:from :social-benefits-documentation-logistics/GovernorPolicyGate)
+    (:to :social-benefits-documentation-logistics/DocumentIntakeBatch)
+    (:foreign-key :social-benefits-documentation-logistics/entityId))
+
+  (action :social-benefits-documentation-logistics/register-application-record
+    (:target :social-benefits-documentation-logistics/BenefitsApplicationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new benefits application record for documentation and logistics coordination. Does not evaluate eligibility or make any benefit decision."))
+
+  (action :social-benefits-documentation-logistics/schedule-caseworker-appointment
+    (:target :social-benefits-documentation-logistics/CaseworkerAppointment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedules a new caseworker appointment for documentation review or logistics coordination purposes."))
+
+  (action :social-benefits-documentation-logistics/place-office-supply-order
+    (:target :social-benefits-documentation-logistics/OfficeSupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new office supply order to support documentation processing and casework operations."))
+
+  (action :social-benefits-documentation-logistics/activate-governor-policy-gate
+    (:target :social-benefits-documentation-logistics/GovernorPolicyGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a governor policy gate to enforce structural absence of benefit-decision operations. Once activated, the gate cannot be deactivated."))
+
+  (action :social-benefits-documentation-logistics/append-audit-ledger-entry
+    (:target :social-benefits-documentation-logistics/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the audit ledger recording a logistics-coordination action. Entries are append-only and cannot be modified."))
+
+  (action :social-benefits-documentation-logistics/process-document-intake-batch
+    (:target :social-benefits-documentation-logistics/DocumentIntakeBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates processing of a document intake batch, routing documents to appropriate application records for logistics coordination."))
+
+)
