@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-335-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3353",
+  "ontologySha256": "00fd60b2e7b3aba42b66650f4afa25148a0a78f17f5dab3d54ff2ea75e57f86a",
+  "ontologyMetadataSha256": "2294e0375e9fdcbf5b2396081708027d21900cc207d9afe94bce8767aa846aba",
+  "sdkTreeSha256": "9a937d723a4af453c56a03d7e4909cf5e14e382b3ddd4a65ca56c6e91f478aa7",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2d1f2dec50b2ecc862adff95f024328503cfcc1a89489278b11dbd4494ce94e2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4e63e51d79faa124477b253fd22a38b1a9c2e3dc7709f0fd59741970378dda45"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "30a4628c97e3129f1d4d745e9d7a8546536aac61c517690d048c35e0d675550e"
+    },
+    {
+      "path": "sdk/ontology/actions/activateGovernorPolicyGate.ts",
+      "sha256": "09426d052b7977bf793896b75d5affddef5a226e4d720bcaec19d903eed0fd8c"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "495fc00596ae1dcb79c2426b7767a63de406fb48226970dbe8c7f8f3d6fe4adc"
+    },
+    {
+      "path": "sdk/ontology/actions/placeOfficeSupplyOrder.ts",
+      "sha256": "9631a2609f91826dbbcb4f9e2ca975d8ed3289bbe3c440c1f00eeb1914be3fc3"
+    },
+    {
+      "path": "sdk/ontology/actions/processDocumentIntakeBatch.ts",
+      "sha256": "fd703b0acbd5e30efb4d7455846e569edddf53ae13c314fbfd7f26c7dff1c5d7"
+    },
+    {
+      "path": "sdk/ontology/actions/registerApplicationRecord.ts",
+      "sha256": "a7e5ce51766a07f223645e1e139cf2e8cf30e295d880d64560e6dda0ec4c77d5"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleCaseworkerAppointment.ts",
+      "sha256": "6350ef33f9ea9f6bd295acbf8e8f45c2652fb372786df071e069ec283af5c6a1"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "544f95f9ddfefb30312e6b03202584866bd38785c125f87532c77dd174f380d6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "66542671a8db03c226115a25f038fc07a34fbf16b1ba70433c6ceeac4a1e40cb"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "5123e96cdd036e76983c3befd79ecfe66eb434108222596c8aff25a3b2c23650"
+    },
+    {
+      "path": "sdk/ontology/objects/BenefitsApplicationRecord.ts",
+      "sha256": "22c8f035f2fd6b571392f8dabd462f791881b01c2ca4b52b4f945d09b63d0bd3"
+    },
+    {
+      "path": "sdk/ontology/objects/CaseworkerAppointment.ts",
+      "sha256": "fd19b3d86d6a945ccad0f1d69a223c19a3cff090bc6ee48bbc6275c2cc39fa47"
+    },
+    {
+      "path": "sdk/ontology/objects/DocumentIntakeBatch.ts",
+      "sha256": "7f463b7be7ed57f2ae1df6fc49ec7a24b69619eed458a21e173785aebcf4dba4"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPolicyGate.ts",
+      "sha256": "21351e4a35b9696b3e5c12c1d2cb273ab8ad5593f8037d1e24d1802af7db5126"
+    },
+    {
+      "path": "sdk/ontology/objects/OfficeSupplyOrder.ts",
+      "sha256": "13cc7697b4442acbfed3adeec933d39f18be63ac5e474a1bbc5ad08dc267a1c1"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
