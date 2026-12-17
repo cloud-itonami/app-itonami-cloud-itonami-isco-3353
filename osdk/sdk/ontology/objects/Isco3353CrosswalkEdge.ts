@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BenefitsApplicationRecord } from './BenefitsApplicationRecord.js';
-import type { OfficeSupplyOrder } from './OfficeSupplyOrder.js';
+import type { Isco3353ConceptNode } from './Isco3353ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CaseworkerAppointment {
+export namespace Isco3353CrosswalkEdge {
   export type PropertyKeys =
-    | 'appointmentType'
-    | 'caseworkerId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'durationMinutes'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isConfirmed'
-    | 'scheduledTime'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly application: $SingleLinkAccessor<BenefitsApplicationRecord>;
-    readonly supplyOrders: OfficeSupplyOrder.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3353ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppointmentType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly appointmentType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CaseworkerId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly caseworkerId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,21 +58,15 @@ export namespace CaseworkerAppointment {
     /**
      *   property status: active
      *
-     *   display name: 'DurationMinutes'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly durationMinutes: $PropType['integer'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,15 +82,33 @@ export namespace CaseworkerAppointment {
     /**
      *   property status: active
      *
-     *   display name: 'IsConfirmed'
+     *   display name: 'MappingRelation'
      */
-    readonly isConfirmed: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledTime'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scheduledTime: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace CaseworkerAppointment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CaseworkerAppointment, CaseworkerAppointment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3353CrosswalkEdge, Isco3353CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CaseworkerAppointment.Props = keyof CaseworkerAppointment.Props,
-  > = $Osdk.Instance<CaseworkerAppointment, OPTIONS, K>;
+    K extends keyof Isco3353CrosswalkEdge.Props = keyof Isco3353CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3353CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CaseworkerAppointment.Props = keyof CaseworkerAppointment.Props,
+    K extends keyof Isco3353CrosswalkEdge.Props = keyof Isco3353CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CaseworkerAppointment extends $ObjectTypeDefinition {
+export interface Isco3353CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CaseworkerAppointment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3353CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CaseworkerAppointment.ObjectSet;
-    props: CaseworkerAppointment.Props;
-    linksType: CaseworkerAppointment.Links;
-    strictProps: CaseworkerAppointment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CaseworkerAppointment';
-    description: 'A scheduled appointment between a caseworker and an applicant for documentation review or logistics coordination.';
-    displayName: 'Caseworker Appointment';
+    objectSet: Isco3353CrosswalkEdge.ObjectSet;
+    props: Isco3353CrosswalkEdge.Props;
+    linksType: Isco3353CrosswalkEdge.Links;
+    strictProps: Isco3353CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3353CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3353 concepts to external registries.';
+    displayName: 'ISCO-3353 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface CaseworkerAppointment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      application: $ObjectMetadata.Link<BenefitsApplicationRecord, false>;
-      supplyOrders: $ObjectMetadata.Link<OfficeSupplyOrder, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3353ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AppointmentType'
+       *   display name: 'CanonicalTargetId'
        */
-      appointmentType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaseworkerId'
+       *   display name: 'ConceptNodeId'
        */
-      caseworkerId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,21 +193,15 @@ export interface CaseworkerAppointment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DurationMinutes'
+       *   display name: 'CrosswalkEdgeId'
        */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +217,33 @@ export interface CaseworkerAppointment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConfirmed'
+       *   display name: 'MappingRelation'
        */
-      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledTime'
+       *   display name: 'OntologyVerificationState'
        */
-      scheduledTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface CaseworkerAppointment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CaseworkerAppointment';
+    rid: 'ri.Isco3353CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CaseworkerAppointment = {
+export const Isco3353CrosswalkEdge = {
   type: 'object',
-  apiName: 'CaseworkerAppointment',
+  apiName: 'Isco3353CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CaseworkerAppointment',
+    rid: 'ri.Isco3353CrosswalkEdge',
   },
-} satisfies CaseworkerAppointment & { internalDoNotUseMetadata: { rid: string } } as CaseworkerAppointment;
+} satisfies Isco3353CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3353CrosswalkEdge;
