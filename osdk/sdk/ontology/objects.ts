@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { BenefitsApplicationRecord } from './objects/BenefitsApplicationRecord.js';
-export { CaseworkerAppointment } from './objects/CaseworkerAppointment.js';
-export { DocumentIntakeBatch } from './objects/DocumentIntakeBatch.js';
-export { GovernorPolicyGate } from './objects/GovernorPolicyGate.js';
-export { OfficeSupplyOrder } from './objects/OfficeSupplyOrder.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco3353ConceptNode } from './objects/Isco3353ConceptNode.js';
+export { Isco3353CrosswalkEdge } from './objects/Isco3353CrosswalkEdge.js';
+export { Isco3353Receipt } from './objects/Isco3353Receipt.js';
+export { Isco3353SchemeEntry } from './objects/Isco3353SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
